@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Πολίτης στην Αθήνα του Περικλή</title>
+<style>
+:root{
+  --bg:#f7f1e7; --paper:#fffdf8; --ink:#2b2927; --muted:#6f675f;
+  --terracotta:#a84d36; --terracotta2:#c77352; --gold:#d6a34a; --olive:#596b52;
+  --line:#dbcdbd; --soft:#efe2d2; --soft2:#f4eadc; --good:#2f6f4e; --bad:#9b3a31;
+  --shadow:0 10px 28px rgba(64,45,36,.12); --radius:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(180deg,#f4ecdf,#fbf7ef);color:var(--ink);font-family:Arial,"Noto Sans",sans-serif;line-height:1.5}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,253,248,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1120px;margin:auto;display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;padding:10px 18px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-mark{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--terracotta);color:white;font-family:Georgia,serif;font-weight:700;font-size:21px;flex:none}
+.brand-text{min-width:0}.brand-text strong{display:block;font-size:15px}.brand-text span{font-size:12px;color:var(--muted)}
+.top-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.iconbtn{border:1px solid var(--line);background:white;border-radius:12px;padding:9px 12px;color:var(--ink);font-weight:700}
+.iconbtn:hover{background:var(--soft2)}
+.progress-wrap{grid-column:1/-1;display:flex;gap:10px;align-items:center}
+.progress{height:7px;background:#e7ddd1;border-radius:10px;overflow:hidden;flex:1}.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--terracotta),var(--gold));transition:.3s}
+.progress-label{font-size:12px;color:var(--muted);min-width:74px;text-align:right}
+main{max-width:1120px;margin:auto;padding:28px 18px 100px}
+.screen{display:none;animation:fade .25s ease}.screen.active{display:block}@keyframes fade{from{opacity:.3;transform:translateY(6px)}to{opacity:1;transform:none}}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;min-height:66vh}
+.hero-card{background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:28px;padding:34px}
+.kicker{display:inline-flex;align-items:center;gap:8px;border-radius:999px;background:var(--soft);color:#754233;padding:7px 11px;font-weight:700;font-size:13px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15;margin-top:0}h1{font-size:clamp(36px,6vw,68px);margin:18px 0 12px}h2{font-size:clamp(28px,4vw,42px)}h3{font-size:22px}
+.lead{font-size:clamp(18px,2.2vw,24px);color:#514a44;max-width:760px}
+.hero-visual{min-height:480px;border-radius:28px;background:radial-gradient(circle at 30% 20%,#f5d8ac 0,transparent 25%),linear-gradient(150deg,#b95e41,#71382d);position:relative;overflow:hidden;box-shadow:var(--shadow);display:grid;place-items:center;color:white;padding:26px}
+.hero-visual:before,.hero-visual:after{content:"";position:absolute;border:2px solid rgba(255,255,255,.18);border-radius:50%}.hero-visual:before{width:420px;height:420px;right:-170px;top:-130px}.hero-visual:after{width:260px;height:260px;left:-100px;bottom:-80px}
+.temple{width:min(390px,90%);position:relative;z-index:1;text-align:center}.temple .pediment{width:0;height:0;border-left:170px solid transparent;border-right:170px solid transparent;border-bottom:92px solid rgba(255,255,255,.94);margin:auto}.temple .beam{height:24px;background:#fff;width:100%;border-radius:4px;margin-bottom:7px}.cols{display:flex;justify-content:space-around;gap:12px}.col{width:34px;height:190px;background:repeating-linear-gradient(90deg,#fff 0 6px,#efe4dc 6px 10px);border-radius:5px}.steps{height:16px;background:#fff;margin:10px auto 0;box-shadow:0 10px 0 #efe4dc,0 20px 0 #fff;width:105%}
+.hero-note{position:absolute;bottom:26px;left:28px;right:28px;z-index:2;font-family:Georgia,serif;font-size:18px;text-align:center}
+.primary{border:0;background:var(--terracotta);color:white;border-radius:14px;padding:14px 20px;font-weight:800;box-shadow:0 5px 0 #7f382a;transition:.15s}.primary:hover{transform:translateY(-1px)}.primary:active{transform:translateY(3px);box-shadow:0 2px 0 #7f382a}
+.secondary{border:1px solid var(--line);background:white;color:var(--ink);border-radius:14px;padding:13px 18px;font-weight:800}.secondary:hover{background:var(--soft2)}
+.start-actions,.navrow{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.navrow{justify-content:space-between;border-top:1px solid var(--line);padding-top:20px}
+.section-head{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;margin-bottom:24px}.num{width:52px;height:52px;border-radius:16px;background:var(--terracotta);color:white;display:grid;place-items:center;font:700 26px Georgia,serif}.section-head p{margin:6px 0 0;color:var(--muted);font-size:17px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;margin:18px 0}
+.panel.soft{background:var(--soft2);box-shadow:none}.panel.accent{border-left:6px solid var(--terracotta)}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.fact{padding:18px;border:1px solid var(--line);border-radius:16px;background:white}.fact b{display:block;color:var(--terracotta);font-size:15px;margin-bottom:5px}.fact p{margin:0}
+.mission-infographic{margin:8px 0 22px;padding:10px;background:linear-gradient(145deg,#fffdf8,#f0e3d3);border:1px solid #cbb6a7;border-radius:20px;box-shadow:0 8px 24px rgba(63,42,32,.10)}.mission-infographic img{display:block;width:100%;height:auto;border-radius:13px;border:1px solid rgba(112,78,58,.18)}
+.question{border-top:1px dashed var(--line);padding-top:20px;margin-top:20px}.question:first-child{border-top:0;padding-top:0;margin-top:0}.qtitle{font-weight:800;font-size:19px;margin-bottom:12px}
+.options{display:grid;gap:10px}.option{width:100%;text-align:left;border:1px solid var(--line);background:white;border-radius:13px;padding:13px 15px;color:var(--ink)}.option:hover{border-color:var(--terracotta2);background:#fff8f1}.option.correct{border-color:var(--good);background:#edf7f1}.option.wrong{border-color:var(--bad);background:#fbefee}.option:disabled{cursor:default;color:inherit}
+.feedback{margin-top:10px;padding:10px 12px;border-radius:12px;display:none;font-weight:700}.feedback.show{display:block}.feedback.good{background:#edf7f1;color:#245b40}.feedback.bad{background:#fbefee;color:#7f302a}
+.source-card{border:1px solid #cbb6a7;background:#fffcf7;border-radius:18px;overflow:hidden}.source-head{background:#efe0d2;padding:12px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center}.source-head b{font-family:Georgia,serif}.source-body{padding:18px 20px;font:18px/1.65 Georgia,"Times New Roman",serif}.source-body p{margin:0 0 12px}.citation{font:italic 14px/1.4 Arial,sans-serif;color:var(--muted);margin-top:10px}.source-toggle{border:1px solid #c4a997;background:white;border-radius:10px;padding:7px 10px;font-weight:700}
+.levels{display:grid;gap:12px}.level{border-left:5px solid var(--gold);padding:15px 16px;background:#fff;border-radius:12px}.level b{display:block;margin-bottom:5px}.level small{color:var(--muted)}
+textarea{width:100%;min-height:108px;border:1px solid var(--line);border-radius:13px;padding:13px;background:#fff;font-size:16px;resize:vertical}textarea:focus,select:focus,input:focus{outline:3px solid rgba(168,77,54,.14);border-color:var(--terracotta)}
+.checkpoints{display:none;margin-top:12px;background:#eef4ea;border:1px solid #c7d8c2;border-radius:14px;padding:14px}.checkpoints.show{display:block}.checkpoints ul{margin:8px 0 0;padding-left:20px}
+.timeline{display:grid;gap:12px}.timeline-row{display:grid;grid-template-columns:100px 1fr 260px;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:14px;background:white}.year{font:700 22px Georgia,serif;color:var(--terracotta)}select{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:white}
+.match-card{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:center;border:1px solid var(--line);border-radius:15px;padding:15px;background:white}.match-card .measure{font-weight:800;color:#754233}.tag{display:inline-block;padding:4px 8px;border-radius:999px;background:var(--soft);font-size:12px;font-weight:700;margin-right:5px}
+.gloss{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.gloss button{border:1px solid var(--line);background:white;border-radius:999px;padding:6px 10px;font-size:13px;font-weight:700;color:#6f483e}
+.lang-help{margin:12px 0 20px;padding:14px 16px;background:#f7f1df;border:1px solid #decda8;border-left:5px solid var(--gold);border-radius:15px;box-shadow:none}
+.lang-help-title{display:flex;align-items:center;gap:8px;font-weight:800;color:#6b5130;margin-bottom:9px;font-size:15px}
+.lang-help-title:before{content:"?";width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#e8d3a4;color:#5f4526;font-weight:900;flex:none}
+.lang-help-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 16px}
+.lang-help-item{font-size:14px;line-height:1.4;color:#4f4943}
+.lang-help-item b{color:#7a3f2f}
+@media(max-width:700px){.lang-help-grid{grid-template-columns:1fr}.lang-help{padding:12px 14px}}
+.role-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.role{border:1px solid var(--line);border-radius:16px;background:white;padding:16px;position:relative;overflow:hidden}.role:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--terracotta2)}.role h3{font-size:19px;margin-bottom:7px}.role p{margin:7px 0;font-size:14px}.role .evidence{background:var(--soft2);padding:9px;border-radius:10px;font-size:13px}
+.proposals{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}.proposal{border:1px solid var(--line);border-radius:16px;background:white;padding:15px;text-align:center}.proposal b{display:block;min-height:46px}.counter{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px}.counter button{width:38px;height:38px;border:0;border-radius:11px;background:var(--soft);font-size:22px}.count{font:700 24px Georgia,serif;min-width:30px}.winner{margin-top:15px;padding:14px;border-radius:14px;background:#f3ead5;border:1px solid #e2c990;display:none}.winner.show{display:block}
+.quizgrid{display:grid;gap:18px}.quizitem{padding:17px;border:1px solid var(--line);border-radius:15px;background:white}.quizitem p{font-weight:800;margin-top:0}.quizitem label{display:block;padding:7px 0}.scorebox{font:700 28px Georgia,serif;text-align:center;padding:18px;border-radius:16px;background:var(--soft2);margin-top:16px;display:none}.scorebox.show{display:block}
+.summary-card{background:linear-gradient(140deg,#fffdf8,#f3e4d6);border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:var(--shadow)}
+.footer{max-width:1120px;margin:30px auto 0;padding:22px 18px 34px;color:#665d56;border-top:1px solid var(--line);font-size:13px;text-align:center}.footer .school-one{font-family:Arial,sans-serif;font-variant:normal;text-transform:none;letter-spacing:0}
+.modal{position:fixed;inset:0;background:rgba(35,27,24,.58);z-index:100;display:none;place-items:center;padding:20px}.modal.show{display:grid}.modal-box{background:var(--paper);border-radius:20px;max-width:820px;width:100%;max-height:88vh;overflow:auto;padding:24px;box-shadow:0 18px 70px rgba(0,0,0,.25)}.modal-top{display:flex;justify-content:space-between;gap:12px;align-items:center}.close{border:0;background:var(--soft);width:40px;height:40px;border-radius:12px;font-size:22px}
+.credit{font-size:13px;color:var(--muted);line-height:1.5}.credit strong{color:var(--ink)}
+.pillrow{display:flex;flex-wrap:wrap;gap:8px}.pill{padding:8px 10px;border-radius:999px;background:var(--soft2);border:1px solid var(--line);font-weight:700;font-size:13px}
+.hidden{display:none!important}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.hero-visual{min-height:360px}.grid3,.role-grid{grid-template-columns:1fr 1fr}.proposals{grid-template-columns:1fr 1fr}.timeline-row{grid-template-columns:85px 1fr}.timeline-row select{grid-column:1/-1}.match-card{grid-template-columns:1fr}.topbar-inner{grid-template-columns:1fr}.top-actions{justify-content:flex-start}.progress-wrap{grid-column:1}}
+@media(max-width:620px){main{padding:18px 12px 90px}.hero-card{padding:24px 20px}.hero-visual{min-height:300px}.temple .pediment{border-left-width:120px;border-right-width:120px;border-bottom-width:65px}.col{height:130px;width:27px}.grid2,.grid3,.role-grid,.proposals{grid-template-columns:1fr}.panel{padding:18px 15px}.section-head{grid-template-columns:44px 1fr}.num{width:44px;height:44px}.source-body{font-size:16px;padding:16px}.navrow{position:sticky;bottom:0;background:rgba(247,241,231,.96);margin:18px -12px -90px;padding:12px 12px 18px;z-index:20}.navrow button{flex:1}.top-actions .iconbtn{font-size:12px;padding:8px}.hero-note{font-size:15px}.brand-text strong{font-size:13px}}
+@media print{
+  .topbar,.navrow,.footer,.no-print,.source-toggle,.gloss{display:none!important} body{background:#fff} main{max-width:none;padding:0}.screen{display:none!important} #print-summary{display:block!important}.panel,.summary-card{box-shadow:none;border:1px solid #bbb}.print-answer{white-space:pre-wrap;border-bottom:1px solid #bbb;padding:6px 0 14px;margin-bottom:12px;min-height:34px}.print-answer:empty:after{content:"—";color:#888}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><div class="brand-mark">Π</div><div class="brand-text"><strong>Πολίτης στην Αθήνα του Περικλή</strong><span>Ιστορία Α΄ Γυμνασίου · <span class="school-one">1ο Γυμνάσιο Πυλαίας</span></span></div></div>
+    <div class="top-actions no-print"><button class="iconbtn" onclick="openGlossary()">Λεξιλόγιο</button><button class="iconbtn" onclick="printWork()">Εκτύπωση</button><button class="iconbtn" onclick="resetApp()">Αρχικοποίηση</button></div>
+    <div class="progress-wrap no-print"><div class="progress"><i id="progressBar"></i></div><div class="progress-label" id="progressLabel">Αρχή</div></div>
+  </div>
+</header>
+<main>
+<section class="screen active" id="home">
+  <div class="hero">
+    <div class="hero-card">
+      <span class="kicker">Δημοκρατία · πηγές · ιστορική σκέψη</span>
+      <h1>Πολίτης στην Αθήνα του Περικλή</h1>
+      <p class="lead">Πώς ένα πολίτευμα γίνεται πιο δημοκρατικό; Μελέτησε τις πηγές, εντόπισε τα μέτρα, ζύγισε διαφορετικές οπτικές και πάρε θέση.</p>
+      <div class="pillrow"><span class="pill">Περικλής & Εφιάλτης</span><span class="pill">Άρειος Πάγος</span><span class="pill">Μισθοφορία</span><span class="pill">Θεωρικά</span><span class="pill">Δημόσια έργα</span></div>
+      <div class="start-actions"><button class="primary" onclick="gotoScreen('mission1')">Ξεκίνα την αποστολή</button><button class="secondary" onclick="openSources()">Δες πρώτα τις πηγές</button></div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="temple"><div class="pediment"></div><div class="beam"></div><div class="cols"><div class="col"></div><div class="col"></div><div class="col"></div><div class="col"></div><div class="col"></div><div class="col"></div></div><div class="steps"></div></div>
+      <div class="hero-note">«…η κυριαρχία του δήμου, δημοκρατία.»</div>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="mission1">
+  <div class="section-head"><div class="num">1</div><div><h2>Η πολιτική σκηνή αλλάζει</h2></div></div>
+  <div class="mission-infographic">
+    <img src="image 2.png" alt="Η πολιτική σκηνή της Αθήνας μετά τους Περσικούς πολέμους: πολιτικές μερίδες, θεσμοί, Εφιάλτης, Περικλής, Άρειος Πάγος και πολιτική νομιμότητα.">
+  </div>
+  <aside class="lang-help" aria-label="Γλωσσική βοήθεια"><div class="lang-help-title">Γλωσσική βοήθεια</div><div class="lang-help-grid"><div class="lang-help-item"><b>γόνος:</b> απόγονος ή μέλος μιας οικογένειας / ενός γένους.</div><div class="lang-help-item"><b>πολιτική νομιμότητα:</b> άσκηση της πολιτικής εξουσίας με σεβασμό στους νόμους και στους θεσμούς.</div><div class="lang-help-item"><b>ηγεσία:</b> η καθοδήγηση μιας ομάδας ή μιας πόλης.</div><div class="lang-help-item"><b>απερίσπαστη:</b> χωρίς κάτι να την εμποδίζει ή να της αποσπά την προσοχή.</div><div class="lang-help-item"><b>παιδευτικό:</b> σχετικό με την παιδεία, τη μόρφωση και την καλλιέργεια.</div></div></aside>
+  <div class="panel">
+    <div class="question mcq" data-answer="b"><div class="qtitle">Ποια πρόταση αποδίδει καλύτερα την πορεία του πολιτεύματος;</div><div class="options"><button class="option" data-value="a">Οι ισχυροί πολιτικοί αποκτούν εξουσία πάνω από τους θεσμούς.</button><button class="option" data-value="b">Το πολίτευμα γίνεται περισσότερο δημοκρατικό και τα πρόσωπα υπακούν στη νομιμότητα.</button><button class="option" data-value="c">Η αριστοκρατική μερίδα καταργεί την Εκκλησία του Δήμου.</button></div><div class="feedback"></div></div>
+  </div>
+  <div class="panel soft"><h3>Χρονικοί σταθμοί</h3><div class="timeline">
+    <div class="timeline-row"><div class="year">462 π.Χ.</div><div>Ο Περικλής εμφανίζεται στο πλευρό του Εφιάλτη.</div><select data-key="timeline462"><option value="">Επίλεξε τι σημαίνει</option><option value="start">Αρχή της κοινής δημοκρατικής δράσης</option><option value="peace">Ειρήνη με τη Σπάρτη</option><option value="death">Θάνατος του Κίμωνα</option></select></div>
+    <div class="timeline-row"><div class="year">461 π.Χ.</div><div>Ο Κίμων εξοστρακίζεται.</div><select data-key="timeline461"><option value="">Επίλεξε τι δείχνει</option><option value="cimon">Πολιτική αποδυνάμωση της αριστοκρατικής μερίδας</option><option value="persia">Τέλος των Περσικών πολέμων</option><option value="theatre">Καθιέρωση θεωρικών</option></select></div>
+    <div class="timeline-row"><div class="year">449 π.Χ.</div><div>Ο Κίμων πεθαίνει πολιορκώντας τη Σαλαμίνα της Κύπρου, στην τελευταία αθηναϊκή επιχείρηση εναντίον των Περσών.</div><select data-key="timeline449"><option value="">Επίλεξε τι δείχνει αυτό το γεγονός</option><option value="cimonFinal">Μετά την ανάκλησή του, υπηρετεί ξανά την πόλη και τίθεται επικεφαλής του στόλου</option><option value="areopagus">Αναλαμβάνει την ηγεσία του Αρείου Πάγου</option><option value="ostracism">Εξοστρακίζει τον Περικλή</option></select></div>
+    <div class="timeline-row"><div class="year">446 π.Χ.</div><div>Τριακονταετής Ειρήνη με τη Σπάρτη.</div><select data-key="timeline446"><option value="">Επίλεξε συνέπεια</option><option value="culture">Η Αθήνα μπορεί να στραφεί απερίσπαστη σε πολιτιστικό και παιδευτικό σχέδιο</option><option value="persian">Νέα περσική εισβολή</option><option value="oligarchy">Κατάργηση δημοκρατίας</option></select></div>
+  </div><button class="secondary" style="margin-top:14px" onclick="checkTimeline()">Έλεγχος σταθμών</button><div class="feedback" id="timelineFeedback"></div></div>
+  <div class="navrow"><button class="secondary" onclick="gotoScreen('home')">Πίσω</button><button class="primary" onclick="gotoScreen('mission2')">Επόμενο: Περικλής & ηγεσία</button></div>
+</section>
+
+<section class="screen" id="mission2">
+  <div class="section-head"><div class="num">2</div><div><h2>Πηγή: Ο Περικλής ως ηγέτης</h2><p>Χρησιμοποίησε τέσσερα επίπεδα ανάγνωσης: πληροφορία → συμπέρασμα → όρια → νέο ερώτημα.</p></div></div>
+  <div class="source-card">
+    <div class="source-head"><b>Ο Περικλής, ένας μεγάλος ηγέτης</b><button class="source-toggle" onclick="toggleSource(this)">Απόκρυψη</button></div>
+    <div class="source-body">
+      <p>Ο Περικλής είχε μεγάλο κύρος και μεγάλες ικανότητες, και αποδείχτηκε φανερότατα ανώτερος χρημάτων. Ήταν γι’ αυτό σε θέση να συγκρατεί τον λαό, χωρίς να περιορίζει την ελευθερία του. Δεν παρασυρόταν από τον λαό, αλλά εκείνος τον καθοδηγούσε. Δεν προσπαθούσε να αποκτήσει επιρροή με παράνομα μέσα και δεν κολάκευε το πλήθος με ρητορείες και είχε τόσο μεγάλο κύρος, ώστε μπορούσε να τους εναντιωθεί και να προκαλέσει την οργή τους. Όταν καταλάβαινε ότι οι συμπολίτες του, από υπεροψία, γίνονταν υπερβολικά τολμηροί, ενώ δεν το επέτρεπαν οι περιστάσεις, τους συγκρατούσε φοβίζοντάς τους με τα λόγια του κι όταν τους έβλεπε φοβισμένους χωρίς λόγο, τους έδινε θάρρος. Έτσι η πολιτεία φαινομενικά ήταν δημοκρατία, ενώ πραγματικά την κυβερνούσε ο πρώτος της πολίτης.</p>
+      <div class="citation">Θουκυδίδης, Β΄ 65 (μετ. Άγγ. Βλάχου)</div>
+    </div>
+  </div>
+  <aside class="lang-help" aria-label="Γλωσσική βοήθεια"><div class="lang-help-title">Γλωσσική βοήθεια</div><div class="lang-help-grid"><div class="lang-help-item"><b>κύρος:</b> ο σεβασμός και η επιρροή που έχει κάποιος στους άλλους.</div><div class="lang-help-item"><b>υπεροψία:</b> υπερβολική σιγουριά και αίσθηση ότι κάποιος είναι ανώτερος από τους άλλους.</div><div class="lang-help-item"><b>φαινομενικά:</b> όπως φαίνεται εξωτερικά, όχι απαραίτητα όπως είναι στην πραγματικότητα.</div><div class="lang-help-item"><b>ηγεσία:</b> η καθοδήγηση ανθρώπων ή μιας κοινότητας.</div></div></aside>
+  <div class="panel accent"><div class="levels">
+    <div class="level"><b>1. Τι μας λέει η πηγή;</b><small>Κατάγραψε 2–3 πληροφορίες που αναφέρονται καθαρά στην πηγή.</small><textarea data-save="src1_info" placeholder="Π.χ. Ο Θουκυδίδης αναφέρει ότι..."></textarea></div>
+    <div class="level"><b>2. Τι μπορούμε να συμπεράνουμε;</b><small>Τι είδους σχέση φαίνεται να έχει ο Περικλής με τον δήμο;</small><textarea data-save="src1_infer" placeholder="Από τα παραπάνω συμπεραίνω ότι..."></textarea></div>
+    <div class="level"><b>3. Τι δεν μας λέει η πηγή;</b><small>Ποιες πληροφορίες για τους θεσμούς ή τα μέτρα της δημοκρατίας δεν δίνονται εδώ;</small><textarea data-save="src1_limits" placeholder="Η πηγή δεν μας εξηγεί..."></textarea></div>
+    <div class="level"><b>4. Ποιο νέο ερώτημα προκύπτει;</b><small>Γράψε ένα ερώτημα που θα ήθελες να ερευνήσεις με άλλη πηγή.</small><textarea data-save="src1_question" placeholder="Θα ήθελα να μάθω..."></textarea></div>
+  </div>
+  <button class="secondary" style="margin-top:14px" onclick="toggleCheckpoint('cp1')">Έλεγχος με σημεία-κλειδιά</button>
+  <div class="checkpoints" id="cp1"><b>Σημεία που αξίζει να υπάρχουν:</b><ul><li>Μεγάλο κύρος, ικανότητες, αποφυγή παράνομων μέσων και κολακείας.</li><li>Καθοδηγεί τον δήμο, χωρίς να περιορίζει την ελευθερία του.</li><li>Η τελευταία φράση δημιουργεί ερώτημα για το πόσο ισχυρή ήταν η προσωπική του επιρροή μέσα σε ένα δημοκρατικό πολίτευμα.</li></ul></div>
+  </div>
+  <div class="panel soft"><h3>Ιστορικό ερώτημα</h3><p><b>Πώς παρουσιάζει ο Θουκυδίδης τη σχέση ανάμεσα στην προσωπική ηγεσία του Περικλή και τη δημοκρατία;</b></p><textarea data-save="src1_historical" placeholder="Απάντησε σε 2–3 προτάσεις χρησιμοποιώντας συγκεκριμένο στοιχείο της πηγής."></textarea></div>
+  <div class="navrow"><button class="secondary" onclick="gotoScreen('mission1')">Πίσω</button><button class="primary" onclick="gotoScreen('mission3')">Επόμενο: Τι είναι δημοκρατία;</button></div>
+</section>
+
+<section class="screen" id="mission3">
+  <div class="section-head"><div class="num">3</div><div><h2>Πηγή: Τι είναι δημοκρατία;</h2><p>Από τον ορισμό του πολιτεύματος στην πράξη της συμμετοχής.</p></div></div>
+  <aside class="lang-help" aria-label="Γλωσσική βοήθεια"><div class="lang-help-title">Γλωσσική βοήθεια</div><div class="lang-help-grid"><div class="lang-help-item"><b>πυρήνα (μτφ.):</b> το πιο βασικό και σημαντικό σημείο μιας ιδέας.</div></div></aside>
+  <div class="source-card"><div class="source-head"><b>Τι είναι δημοκρατία; — μιλάει ο Περικλής</b><button class="source-toggle" onclick="toggleSource(this)">Απόκρυψη</button></div><div class="source-body"><p>«Το πολίτευμα που έχουμε δε γυρεύει να πάρει τους νόμους από τους ξένους πιο πολύ είμαστε εμείς το παράδειγμα σε μερικούς παρά που ξεσηκώνουμε ό,τι κάνουν οι άλλοι. Το όνομά της, επειδή δε ζούμε στηριγμένοι πάνω στους λίγους παρά στους περισσότερους, είναι η κυριαρχία του δήμου, δημοκρατία.»</p><div class="citation">Θουκυδίδης, Ιστορία, Β΄ 37, 1 (μετ. Ι.Θ. Κακριδή)</div></div></div>
+  <div class="panel">
+    <div class="question mcq" data-answer="c"><div class="qtitle">Ποια φράση δίνει τον πυρήνα του ορισμού της δημοκρατίας;</div><div class="options"><button class="option" data-value="a">«παράδειγμα σε μερικούς»</button><button class="option" data-value="b">«δε γυρεύει να πάρει τους νόμους από τους ξένους»</button><button class="option" data-value="c">«δε ζούμε στηριγμένοι πάνω στους λίγους παρά στους περισσότερους»</button></div><div class="feedback"></div></div>
+    <div class="question mcq" data-answer="b"><div class="qtitle">Πώς συνδέεται αυτός ο ορισμός με το πολιτικό πρόγραμμα του Περικλή;</div><div class="options"><button class="option" data-value="a">Με επιστροφή των εξουσιών στον Άρειο Πάγο.</button><button class="option" data-value="b">Με ισότητα απέναντι στον νόμο και δυνατότητα των φτωχότερων πολιτών να συμμετέχουν.</button><button class="option" data-value="c">Με περιορισμό των αξιωμάτων στους πλουσιότερους.</button></div><div class="feedback"></div></div>
+  </div>
+  <div class="panel soft"><h3>Μία πρόταση σύνθεσης</h3><p>Συμπλήρωσε με δικά σου λόγια: «Η δημοκρατία δεν είναι μόνο ότι αποφασίζουν οι περισσότεροι· χρειάζεται επίσης…»</p><textarea data-save="democracy_sentence" placeholder="... "></textarea></div>
+  <div class="navrow"><button class="secondary" onclick="gotoScreen('mission2')">Πίσω</button><button class="primary" onclick="gotoScreen('mission4')">Επόμενο: Άρειος Πάγος</button></div>
+</section>
+
+<section class="screen" id="mission4">
+  <div class="section-head"><div class="num">4</div><div><h2>Πηγή: Ο Άρειος Πάγος χάνει εξουσίες</h2><p>Εντόπισε τι αλλάζει στους θεσμούς και πώς η γλώσσα της πηγής αποκαλύπτει οπτική.</p></div></div>
+  <div class="source-card"><div class="source-head"><b>Ο Άρειος Πάγος χάνει τις εξουσίες του</b><button class="source-toggle" onclick="toggleSource(this)">Απόκρυψη</button></div><div class="source-body"><p>Όσο μεγάλωνε η επιρροή του δημοκρατικού κόμματος και πήρε στα χέρια του την αρχηγία ο Εφιάλτης, πολιτικός που είχε τη φήμη του αδωροδόκητου και του δίκαιου, άρχισε πόλεμο με τον Άρειο Πάγο. Και στην αρχή καθαίρεσε πολλούς από τους Αρειοπαγίτες κατηγορώντας τους για κακή διαχείριση. Έπειτα αφαίρεσε από τη βουλή του Αρείου Πάγου όλα τα πρόσθετα προνόμια, με τα οποία αυτή ήταν ουσιαστικά ο φρουρός του πολιτεύματος, και άλλες από τις εξουσίες τις παραχώρησε στη βουλή των Πεντακοσίων, άλλες στην Εκκλησία του Δήμου και στα δικαστήρια.</p><div class="citation">Αριστοτέλης, Αθηναίων Πολιτεία, XXV, 1–2 (μετ. Β.Σ.)</div></div></div>
+  <aside class="lang-help" aria-label="Γλωσσική βοήθεια"><div class="lang-help-title">Γλωσσική βοήθεια</div><div class="lang-help-grid"><div class="lang-help-item"><b>αδωροδόκητου:</b> αυτός που δεν δέχεται χρήματα ή δώρα για να αλλάξει την κρίση ή την απόφασή του.</div></div></aside>
+  <div class="panel">
+    <div class="question mcq" data-answer="a"><div class="qtitle">Ποια πρόταση περιγράφει σωστά τη θεσμική αλλαγή;</div><div class="options"><button class="option" data-value="a">Εξουσίες του Αρείου Πάγου μεταφέρονται στη Βουλή των Πεντακοσίων, στην Εκκλησία του Δήμου και στα δικαστήρια.</button><button class="option" data-value="b">Ο Άρειος Πάγος αποκτά τον έλεγχο της Εκκλησίας του Δήμου.</button><button class="option" data-value="c">Η δικαιοσύνη παύει να αποτελεί αρμοδιότητα της πόλης.</button></div><div class="feedback"></div></div>
+    <div class="question mcq" data-answer="b"><div class="qtitle">Ποια φράση δείχνει θετική αξιολόγηση του Αρείου Πάγου;</div><div class="options"><button class="option" data-value="a">«άρχισε πόλεμο με τον Άρειο Πάγο»</button><button class="option" data-value="b">«ήταν ουσιαστικά ο φρουρός του πολιτεύματος»</button><button class="option" data-value="c">«κατηγορώντας τους για κακή διαχείριση»</button></div><div class="feedback"></div></div>
+  </div>
+  <div class="panel soft"><h3>Από πληροφορία σε ερμηνεία</h3><p>Γιατί η αφαίρεση εξουσιών από τον Άρειο Πάγο θεωρείται βήμα προς πιο δημοκρατικό πολίτευμα; Στήριξε την απάντησή σου στην πηγή.</p><textarea data-save="areopagus_interpret"></textarea></div>
+  <div class="navrow"><button class="secondary" onclick="gotoScreen('mission3')">Πίσω</button><button class="primary" onclick="gotoScreen('mission5')">Επόμενο: Τα μέτρα</button></div>
+</section>
+
+<section class="screen" id="mission5">
+  <div class="section-head"><div class="num">5</div><div><h2>Τα μέτρα γίνονται πράξη</h2><p>Σύνδεσε κάθε μέτρο με το άμεσο αποτέλεσμα που περιγράφει η ενότητα.</p></div></div>
+  <aside class="lang-help" aria-label="Γλωσσική βοήθεια"><div class="lang-help-title">Γλωσσική βοήθεια</div><div class="lang-help-grid"><div class="lang-help-item"><b>απορότερων:</b> των πιο φτωχών, δηλαδή όσων έχουν πολύ λίγα χρήματα.</div><div class="lang-help-item"><b>πολιτειακά αξιώματα:</b> επίσημες θέσεις ευθύνης στη διοίκηση της πόλης.</div><div class="lang-help-item"><b>ευρύ:</b> μεγάλο σε έκταση ή που περιλαμβάνει πολλά πράγματα.</div><div class="lang-help-item"><b>ανοικοδόμησης:</b> χτίσιμο ή ξαναχτίσιμο κτιρίων και έργων, ώστε να ανανεωθεί η πόλη.</div></div></aside>
+  <div class="panel"><div class="levels">
+    <div class="match-card"><div><span class="tag">Πολιτική συμμετοχή</span><div class="measure">Μισθοφορία</div><small>Οικονομική ενίσχυση για τους απορότερους πολίτες.</small></div><select data-match="misth"><option value="">Επίλεξε αποτέλεσμα</option><option value="participation">Μπορούν να παρακολουθούν συνεδριάσεις και να ασκούν πολιτικά δικαιώματα</option><option value="jobs">Δημιουργούνται θέσεις εργασίας σε πολλά επαγγέλματα</option><option value="theatre">Πληρώνεται το εισιτήριο του θεάτρου</option></select></div>
+    <div class="match-card"><div><span class="tag">Ισότητα</span><div class="measure">Πρόσβαση στα πολιτειακά αξιώματα</div><small>Ακόμη και οι φτωχότεροι μπορούν να καταλαμβάνουν αξιώματα.</small></div><select data-match="offices"><option value="">Επίλεξε αποτέλεσμα</option><option value="officeAccess">Διευρύνεται στην πράξη η δυνατότητα πολιτικής συμμετοχής</option><option value="aegean">Εξασφαλίζεται κυριαρχία στο Αιγαίο</option><option value="court">Ο Άρειος Πάγος παίρνει πίσω τις εξουσίες του</option></select></div>
+    <div class="match-card"><div><span class="tag">Κοινωνική προστασία</span><div class="measure">Θεωρικά χρήματα</div><small>Η Πολιτεία πληρώνει για τους απόρους το αντίτιμο του εισιτηρίου στο θέατρο.</small></div><select data-match="theorika"><option value="">Επίλεξε αποτέλεσμα</option><option value="theatre">Οι άποροι μπορούν να έχουν πρόσβαση στο θέατρο</option><option value="participation">Καταργείται η Εκκλησία του Δήμου</option><option value="persia">Τερματίζεται η σύγκρουση με τη Σπάρτη</option></select></div>
+    <div class="match-card"><div><span class="tag">Εργασία & πόλη</span><div class="measure">Μεγάλα δημόσια έργα</div><small>Ένα ευρύ πρόγραμμα ανοικοδόμησης.</small></div><select data-match="works"><option value="">Επίλεξε αποτέλεσμα</option><option value="jobs">Προσφέρεται εργασία σε πολλούς και αλλάζει η όψη της πόλης</option><option value="vote">Καταργείται η ψηφοφορία</option><option value="areopagus">Ενισχύεται το προπύργιο του συντηρητισμού</option></select></div>
+  </div><button class="secondary" style="margin-top:15px" onclick="checkMatches()">Έλεγχος συνδέσεων</button><div class="feedback" id="matchFeedback"></div></div>
+  <div class="source-card"><div class="source-head"><b>Τα δημόσια έργα και οι άνθρωποι της εργασίας</b><button class="source-toggle" onclick="toggleSource(this)">Απόκρυψη</button></div><div class="source-body"><p>Ο Πλούταρχος αναφέρει ότι για την κατασκευή δημόσιων έργων εργάστηκαν: «μαραγκοί, γλύπτες, απλοί μαρμαράδες, χαλκουργοί, βαφείς, χρυσοχόοι, υφαντουργοί, ζωγράφοι, τορνευτές, χαράκτες, μεταφορείς θάλασσας και στεριάς, εργάτες».</p><div class="citation">Πλούταρχος, Περικλής, κεφ. 12</div></div></div>
+  <div class="panel soft"><h3>Μικρή τεκμηρίωση</h3><p>Ποια ευεργετική συνέπεια των δημόσιων έργων υποστηρίζεται πιο άμεσα από αυτή την απαρίθμηση επαγγελμάτων;</p><textarea data-save="plutarch_effect" placeholder="Απάντησε με μία πρόταση και ένα στοιχείο από την πηγή."></textarea></div>
+  <div class="navrow"><button class="secondary" onclick="gotoScreen('mission4')">Πίσω</button><button class="primary" onclick="gotoScreen('mission6')">Επόμενο: Ειρήνη & σχέδιο</button></div>
+</section>
+
+<section class="screen" id="mission6">
+  <div class="section-head"><div class="num">6</div><div><h2>Ειρήνη, ισχύς και πολιτιστικό σχέδιο</h2><p>Η πολιτική σταθερότητα στο εξωτερικό δίνει στην Αθήνα χώρο να στραφεί σε μεγάλα έργα και παιδευτικό όραμα.</p></div></div>
+  <div class="mission-infographic">
+    <img src="image 3.png" alt="Η Ειρήνη του Καλλία, η Τριακονταετής Ειρήνη του 446 π.Χ. και η δυνατότητα της Αθήνας να στραφεί σε πολιτιστικό, καλλιτεχνικό και παιδευτικό έργο.">
+  </div>
+  <aside class="lang-help" aria-label="Γλωσσική βοήθεια"><div class="lang-help-title">Γλωσσική βοήθεια</div><div class="lang-help-grid"><div class="lang-help-item"><b>Εξομαλύνονται:</b> γίνονται πιο ήρεμες και ομαλές· οι εντάσεις μειώνονται.</div><div class="lang-help-item"><b>απερίσπαστη:</b> χωρίς κάτι να την εμποδίζει ή να της αποσπά την προσοχή.</div><div class="lang-help-item"><b>παιδευτικό:</b> σχετικό με την παιδεία, τη μόρφωση και την καλλιέργεια.</div></div></aside>
+  <div class="panel">
+    <div class="question mcq" data-answer="c"><div class="qtitle">Ποια αλυσίδα αιτίας–αποτελέσματος συμφωνεί με την ενότητα;</div><div class="options"><button class="option" data-value="a">Πόλεμος με Πέρσες → απώλεια Αιγαίου → σταμάτημα δημόσιων έργων.</button><button class="option" data-value="b">Ενίσχυση Αρείου Πάγου → ειρήνη με Σπάρτη → εξοστρακισμός Περικλή.</button><button class="option" data-value="c">Εξωτερική ειρήνη και ασφάλεια → δυνατότητα συγκέντρωσης σε πολιτιστικό και καλλιτεχνικό σχέδιο.</button></div><div class="feedback"></div></div>
+  </div>
+  <div class="panel soft"><h3>Σύνδεσε όλη την ενότητα</h3><p>Συμπλήρωσε σε μία πρόταση: «Η δημοκρατική μεταρρύθμιση και το πολιτιστικό πρόγραμμα του Περικλή συνδέονται, επειδή…»</p><textarea data-save="peace_synthesis"></textarea></div>
+  <div class="navrow"><button class="secondary" onclick="gotoScreen('mission5')">Πίσω</button><button class="primary" onclick="gotoScreen('mission7')">Επόμενο: Παιχνίδι ρόλων</button></div>
+</section>
+
+<section class="screen" id="mission7">
+  <div class="section-head"><div class="num">7</div><div><h2>Παιχνίδι ρόλων: Τι κάνει τη δημοκρατία ουσιαστική;</h2><p>Έως έξι ομάδες αναλαμβάνουν διαφορετική οπτική και υπερασπίζονται ποιο μέτρο θεωρούν σημαντικότερο. Οι ρόλοι είναι διδακτικές κατασκευές βασισμένες στα ζητήματα της ενότητας.</p></div></div>
+  <aside class="lang-help" aria-label="Γλωσσική βοήθεια"><div class="lang-help-title">Γλωσσική βοήθεια</div><div class="lang-help-grid"><div class="lang-help-item"><b>απορότερων:</b> των πιο φτωχών, δηλαδή όσων έχουν πολύ λίγα χρήματα.</div><div class="lang-help-item"><b>πολιτειακά αξιώματα:</b> επίσημες θέσεις ευθύνης στη διοίκηση της πόλης.</div><div class="lang-help-item"><b>παιδευτικό:</b> σχετικό με την παιδεία, τη μόρφωση και την καλλιέργεια.</div></div></aside>
+  <div class="mission-infographic role-infographic"><img src="image 4.png" alt="Έξι κάρτες για το παιχνίδι ρόλων: Περικλής, Αθηναίος πολίτης, μέτοικος, αγρότης από την Αττική, νεαρός μαθητής και τεχνίτης-οικοδόμος."></div>
+  <div class="panel accent"><h3>Αποστολή ομάδας</h3><ol><li>Επιλέξτε <b>ένα</b> μέτρο που ο ρόλος σας θα στήριζε περισσότερο.</li><li>Ετοιμάστε επιχείρημα 30–45 δευτερολέπτων.</li><li>Χρησιμοποιήστε <b>ένα συγκεκριμένο στοιχείο πηγής ή σχολικού κειμένου</b>.</li><li>Μετά τις τοποθετήσεις, ψηφίστε ως τάξη.</li></ol><textarea data-save="role_argument" placeholder="Το επιχείρημα της ομάδας μας..."></textarea></div>
+  <div class="proposals">
+    <div class="proposal"><b>Ενίσχυση δημοκρατικών θεσμών</b><small>Περιορισμός εξουσιών Αρείου Πάγου</small><div class="counter"><button onclick="vote('institutions',-1)">−</button><span class="count" id="v_institutions">0</span><button onclick="vote('institutions',1)">+</button></div></div>
+    <div class="proposal"><b>Μισθοφορία & πρόσβαση στα αξιώματα</b><small>Ουσιαστικότερη πολιτική συμμετοχή</small><div class="counter"><button onclick="vote('participation',-1)">−</button><span class="count" id="v_participation">0</span><button onclick="vote('participation',1)">+</button></div></div>
+    <div class="proposal"><b>Κοινωνική προστασία & θεωρικά</b><small>Στήριξη των απορότερων</small><div class="counter"><button onclick="vote('social',-1)">−</button><span class="count" id="v_social">0</span><button onclick="vote('social',1)">+</button></div></div>
+    <div class="proposal"><b>Μεγάλα δημόσια έργα</b><small>Εργασία και μεταμόρφωση της πόλης</small><div class="counter"><button onclick="vote('works',-1)">−</button><span class="count" id="v_works">0</span><button onclick="vote('works',1)">+</button></div></div>
+  </div>
+  <button class="secondary" style="margin-top:15px" onclick="showWinner()">Δείξε το αποτέλεσμα της ψηφοφορίας</button><div class="winner" id="winner"></div>
+  <div class="navrow"><button class="secondary" onclick="gotoScreen('mission6')">Πίσω</button><button class="primary" onclick="gotoScreen('mission8')">Επόμενο: Τελική σύνθεση</button></div>
+</section>
+
+<section class="screen" id="mission8">
+  <div class="section-head"><div class="num">8</div><div><h2>Τελική σύνθεση</h2><p>Έλεγξε αν μπορείς να συνδέσεις πρόσωπα, θεσμούς, μέτρα και αποτελέσματα.</p></div></div>
+  <aside class="lang-help" aria-label="Γλωσσική βοήθεια"><div class="lang-help-title">Γλωσσική βοήθεια</div><div class="lang-help-grid"><div class="lang-help-item"><b>απορότεροι:</b> οι πιο φτωχοί, δηλαδή όσοι έχουν πολύ λίγα χρήματα.</div><div class="lang-help-item"><b>απερίσπαστη:</b> χωρίς κάτι να την εμποδίζει ή να της αποσπά την προσοχή.</div><div class="lang-help-item"><b>παιδευτικό:</b> σχετικό με την παιδεία, τη μόρφωση και την καλλιέργεια.</div></div></aside>
+  <div class="panel"><div class="quizgrid" id="finalQuiz">
+    <div class="quizitem" data-correct="b"><p>1. Ποιος εμφανίζεται στο πλευρό του Εφιάλτη το 462 π.Χ.;</p><label><input type="radio" name="fq1" value="a"> Κίμων</label><label><input type="radio" name="fq1" value="b"> Περικλής</label><label><input type="radio" name="fq1" value="c"> Μιλτιάδης</label></div>
+    <div class="quizitem" data-correct="c"><p>2. Ποιο σώμα χάνει πρόσθετες εξουσίες;</p><label><input type="radio" name="fq2" value="a"> Εκκλησία του Δήμου</label><label><input type="radio" name="fq2" value="b"> Βουλή των Πεντακοσίων</label><label><input type="radio" name="fq2" value="c"> Άρειος Πάγος</label></div>
+    <div class="quizitem" data-correct="a"><p>3. Ποιος είναι ο βασικός σκοπός της μισθοφορίας όπως παρουσιάζεται στην ενότητα;</p><label><input type="radio" name="fq3" value="a"> Να μπορούν οι απορότεροι να συμμετέχουν στα πολιτικά τους δικαιώματα</label><label><input type="radio" name="fq3" value="b"> Να χρηματοδοτείται ο πόλεμος με τη Σπάρτη</label><label><input type="radio" name="fq3" value="c"> Να αυξηθούν οι εξουσίες του Αρείου Πάγου</label></div>
+    <div class="quizitem" data-correct="b"><p>4. Τι δείχνει κυρίως η πηγή του Πλούταρχου με τον κατάλογο επαγγελμάτων;</p><label><input type="radio" name="fq4" value="a"> Ότι τα έργα αφορούσαν μόνο καλλιτέχνες</label><label><input type="radio" name="fq4" value="b"> Ότι τα δημόσια έργα κινητοποιούσαν πολλά διαφορετικά επαγγέλματα</label><label><input type="radio" name="fq4" value="c"> Ότι οι Αθηναίοι σταμάτησαν να εμπορεύονται</label></div>
+    <div class="quizitem" data-correct="c"><p>5. Τι επιτρέπει στην Αθήνα να στραφεί απερίσπαστη στο πολιτιστικό και παιδευτικό της όραμα;</p><label><input type="radio" name="fq5" value="a"> Η επιστροφή του Κίμωνα στην εξουσία</label><label><input type="radio" name="fq5" value="b"> Η ενίσχυση της αριστοκρατικής μερίδας</label><label><input type="radio" name="fq5" value="c"> Η ειρήνη με τους Πέρσες και η εξομάλυνση των σχέσεων με τη Σπάρτη</label></div>
+  </div><button class="primary" style="margin-top:18px" onclick="scoreQuiz()">Υπολόγισε αποτέλεσμα</button><div class="scorebox" id="scoreBox"></div></div>
+  <div class="summary-card"><h3>Η τελική σου απάντηση</h3><p><b>Γιατί το δημοκρατικό πολίτευμα της Αθήνας γίνεται ουσιαστικότερο την εποχή του Περικλή;</b></p><p style="color:var(--muted)">Γράψε 3–4 προτάσεις. Προσπάθησε να χρησιμοποιήσεις τουλάχιστον δύο από τα εξής: <i>θεσμοί, μισθοφορία, ισότητα, αξιώματα, δημόσια έργα, ειρήνη</i>.</p><textarea data-save="final_answer" style="min-height:150px"></textarea><button class="secondary" style="margin-top:12px" onclick="toggleCheckpoint('cpfinal')">Έλεγξε τι δεν πρέπει να λείπει</button><div class="checkpoints" id="cpfinal"><ul><li>Η αφαίρεση εξουσιών από τον Άρειο Πάγο ενισχύει άλλα πολιτειακά σώματα.</li><li>Η μισθοφορία και η πρόσβαση στα αξιώματα διευρύνουν την πραγματική συμμετοχή των φτωχότερων πολιτών.</li><li>Θεωρικά και δημόσια έργα συνδέουν το πολιτικό πρόγραμμα με κοινωνική προστασία, εργασία και πολιτισμό.</li><li>Η εξωτερική ειρήνη δημιουργεί χώρο για το ευρύτερο πολιτιστικό σχέδιο της Αθήνας.</li></ul></div></div>
+  <div class="navrow"><button class="secondary" onclick="gotoScreen('mission7')">Πίσω</button><button class="primary" onclick="gotoScreen('finish')">Ολοκλήρωση</button></div>
+</section>
+
+<section class="screen" id="finish">
+  <div class="hero-card" style="max-width:820px;margin:40px auto;text-align:center"><span class="kicker">Ολοκλήρωσες τη διαδρομή</span><h2 style="margin-top:18px">Από την πληροφορία στην ιστορική κρίση</h2><p class="lead" style="margin-left:auto;margin-right:auto">Μελέτησες πηγές, ξεχώρισες πληροφορίες από συμπεράσματα, εντόπισες οπτικές και συνέδεσες θεσμούς με πολιτικές επιλογές.</p><div class="start-actions" style="justify-content:center"><button class="primary" onclick="printWork()">Εκτύπωσε τις απαντήσεις</button><button class="secondary" onclick="gotoScreen('mission1')">Ξαναδές τις αποστολές</button></div></div>
+</section>
+
+<section id="print-summary" class="hidden">
+  <h1 style="font-size:28px">Πολίτης στην Αθήνα του Περικλή — Απαντήσεις μαθητή/τριας</h1>
+  <h3>Πηγή: Περικλής ως ηγέτης</h3><b>Τι μας λέει η πηγή;</b><div class="print-answer" data-print="src1_info"></div><b>Τι συμπεραίνω;</b><div class="print-answer" data-print="src1_infer"></div><b>Τι δεν μας λέει;</b><div class="print-answer" data-print="src1_limits"></div><b>Νέο ερώτημα</b><div class="print-answer" data-print="src1_question"></div><b>Απάντηση ιστορικού ερωτήματος</b><div class="print-answer" data-print="src1_historical"></div>
+  <h3>Δημοκρατία</h3><div class="print-answer" data-print="democracy_sentence"></div>
+  <h3>Άρειος Πάγος</h3><div class="print-answer" data-print="areopagus_interpret"></div>
+  <h3>Δημόσια έργα — Πλούταρχος</h3><div class="print-answer" data-print="plutarch_effect"></div>
+  <h3>Ειρήνη & πολιτιστικό σχέδιο</h3><div class="print-answer" data-print="peace_synthesis"></div>
+  <h3>Παιχνίδι ρόλων — επιχείρημα ομάδας</h3><div class="print-answer" data-print="role_argument"></div>
+  <h3>Τελική σύνθεση</h3><div class="print-answer" data-print="final_answer"></div>
+</section>
+</main>
+<footer class="footer">Δημιουργία εφαρμογής: Παναγιώτης Δόμβρος, Εκπαιδευτικός‑Θεατρολόγος‑Επιμορφωτής ΤΠΕ, Διευθυντής <span class="school-one">1ου Γυμνασίου Πυλαίας</span>.</footer>
+
+<div class="modal" id="glossModal" role="dialog" aria-modal="true"><div class="modal-box"><div class="modal-top"><h2>Λεξιλόγιο</h2><button class="close" onclick="closeModal('glossModal')">×</button></div><div class="grid2"><div class="fact"><b>νομιμοφροσύνη</b><p>Σεβασμός στους νόμους και στους θεσμούς του πολιτεύματος.</p></div><div class="fact"><b>προπύργιο</b><p>Ισχυρό στήριγμα ή βασικό κέντρο υπεράσπισης μιας θέσης.</p></div><div class="fact"><b>μισθοφορία</b><p>Οικονομική ενίσχυση που, στην ενότητα, συνδέεται με τη δυνατότητα των απορότερων πολιτών να συμμετέχουν.</p></div><div class="fact"><b>θεωρικά</b><p>Χρήματα για την πληρωμή του εισιτηρίου των απόρων στο θέατρο.</p></div><div class="fact"><b>αδωρόδοκος</b><p>Αυτός που δεν εξαγοράζεται και δεν δωροδοκείται.</p></div><div class="fact"><b>εξοστρακισμός</b><p>Απομάκρυνση πολιτικού από την Αθήνα μέσω της γνωστής πολιτειακής διαδικασίας.</p></div></div></div></div>
+
+<div class="modal" id="sourcesModal" role="dialog" aria-modal="true"><div class="modal-box"><div class="modal-top"><h2>Οι πηγές της εφαρμογής</h2><button class="close" onclick="closeModal('sourcesModal')">×</button></div><p>Θεματική ενότητα: «Το δημοκρατικό πολίτευμα σταθεροποιείται – Ο Περικλής και το δημοκρατικό πολίτευμα».</p><div class="pillrow"><span class="pill">Θουκυδίδης Β΄ 65</span><span class="pill">Θουκυδίδης Β΄ 37, 1</span><span class="pill">Αριστοτέλης, Αθηναίων Πολιτεία XXV</span><span class="pill">Πλούταρχος, Περικλής 12</span></div><p class="credit" style="margin-top:18px"><</div></div>
+
+<script>
+const order=['home','mission1','mission2','mission3','mission4','mission5','mission6','mission7','mission8','finish'];
+const LS='periklis-democracy-app-v1';
+let state={screen:'home',votes:{institutions:0,participation:0,social:0,works:0},answers:{}};
+try{const s=JSON.parse(localStorage.getItem(LS)); if(s) state={...state,...s,votes:{...state.votes,...(s.votes||{})},answers:{...state.answers,...(s.answers||{})}}}catch(e){}
+function save(){localStorage.setItem(LS,JSON.stringify(state))}
+function gotoScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  const el=document.getElementById(id); if(!el)return; el.classList.add('active'); state.screen=id; save(); updateProgress(); window.scrollTo({top:0,behavior:'smooth'});
+}
+function updateProgress(){const i=order.indexOf(state.screen);const pct=Math.max(0,Math.min(100,(i/(order.length-1))*100));document.getElementById('progressBar').style.width=pct+'%';document.getElementById('progressLabel').textContent=state.screen==='home'?'Αρχή':state.screen==='finish'?'Ολοκλήρωση':`Βήμα ${i}/8`}
+function resetApp(){if(confirm('Να διαγραφούν όλες οι απαντήσεις, η πρόοδος και η ψηφοφορία;')){localStorage.removeItem(LS);location.reload()}}
+function openGlossary(){document.getElementById('glossModal').classList.add('show')}
+function openSources(){document.getElementById('sourcesModal').classList.add('show')}
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+document.querySelectorAll('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('show')}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal.show').forEach(m=>m.classList.remove('show'))});
+function toggleSource(btn){const body=btn.closest('.source-card').querySelector('.source-body');const hide=!body.classList.contains('hidden');body.classList.toggle('hidden',hide);btn.textContent=hide?'Προβολή ολόκληρης πηγής':'Απόκρυψη'}
+function toggleCheckpoint(id){document.getElementById(id).classList.toggle('show')}
+
+document.querySelectorAll('textarea[data-save]').forEach(t=>{const k=t.dataset.save;t.value=state.answers[k]||'';t.addEventListener('input',()=>{state.answers[k]=t.value;save()})});
+document.querySelectorAll('select[data-key]').forEach(s=>{const k=s.dataset.key;s.value=state.answers[k]||'';s.addEventListener('change',()=>{state.answers[k]=s.value;save()})});
+document.querySelectorAll('select[data-match]').forEach(s=>{const k='match_'+s.dataset.match;s.value=state.answers[k]||'';s.addEventListener('change',()=>{state.answers[k]=s.value;save()})});
+
+document.querySelectorAll('.mcq').forEach(q=>{
+  const ans=q.dataset.answer; q.querySelectorAll('.option').forEach(b=>b.addEventListener('click',()=>{
+    q.querySelectorAll('.option').forEach(x=>x.classList.remove('correct','wrong'));
+    const ok=b.dataset.value===ans;b.classList.add(ok?'correct':'wrong');if(!ok){const cb=[...q.querySelectorAll('.option')].find(x=>x.dataset.value===ans);if(cb)cb.classList.add('correct')}
+    const f=q.querySelector('.feedback');f.textContent=ok?'Σωστά. Συνέχισε.':'Δες ξανά τα στοιχεία της ενότητας και τη σωστή επιλογή.';f.className='feedback show '+(ok?'good':'bad');
+  }))
+});
+function checkTimeline(){const correct={timeline462:'start',timeline461:'cimon',timeline449:'cimonFinal',timeline446:'culture'};let n=0;Object.entries(correct).forEach(([k,v])=>{if(state.answers[k]===v)n++});const f=document.getElementById('timelineFeedback');f.textContent=n===4?'4/4 — Οι βασικοί σταθμοί έχουν συνδεθεί σωστά.':`${n}/4 σωστά. Ξανακοίτα τι αλλάζει σε κάθε σταθμό.`;f.className='feedback show '+(n===4?'good':'bad')}
+function checkMatches(){const c={misth:'participation',offices:'officeAccess',theorika:'theatre',works:'jobs'};let n=0;Object.entries(c).forEach(([k,v])=>{if(state.answers['match_'+k]===v)n++});const f=document.getElementById('matchFeedback');f.textContent=n===4?'4/4 — Κάθε μέτρο συνδέθηκε με το άμεσο αποτέλεσμά του.':`${n}/4 σωστά. Πρόσεξε ποιο αποτέλεσμα συνδέεται άμεσα με κάθε μέτρο.`;f.className='feedback show '+(n===4?'good':'bad')}
+function vote(key,delta){state.votes[key]=Math.max(0,(state.votes[key]||0)+delta);save();renderVotes()}
+function renderVotes(){Object.keys(state.votes).forEach(k=>{const e=document.getElementById('v_'+k);if(e)e.textContent=state.votes[k]})}
+function showWinner(){const labels={institutions:'Ενίσχυση δημοκρατικών θεσμών',participation:'Μισθοφορία & πρόσβαση στα αξιώματα',social:'Κοινωνική προστασία & θεωρικά',works:'Μεγάλα δημόσια έργα'};const vals=Object.values(state.votes);const max=Math.max(...vals);const w=document.getElementById('winner');if(max===0){w.textContent='Δεν έχει καταχωριστεί ακόμη ψήφος.'}else{const wins=Object.keys(state.votes).filter(k=>state.votes[k]===max).map(k=>labels[k]);w.innerHTML='<b>Αποτέλεσμα τάξης:</b> '+wins.join(' · ')+' ('+max+' ψήφοι).<br><small>Δεν υπάρχει μία «σωστή» νικήτρια επιλογή: το ζητούμενο είναι η τεκμηρίωση από τις πηγές.</small>'}w.classList.add('show')}
+function scoreQuiz(){let score=0,total=0;document.querySelectorAll('#finalQuiz .quizitem').forEach((q,i)=>{total++;const sel=q.querySelector('input:checked');q.style.borderColor='var(--line)';if(sel&&sel.value===q.dataset.correct){score++;q.style.borderColor='var(--good)'}else q.style.borderColor='var(--bad)'});const box=document.getElementById('scoreBox');box.textContent=`${score}/${total} σωστά`+(score===total?' — Έχεις συνδέσει πολύ καλά την ενότητα.':score>=3?' — Καλή βάση· ξανακοίτα τα σημεία που σημειώθηκαν.':' — Χρειάζεται ακόμη μία γρήγορη διαδρομή στις πηγές και στα μέτρα.');box.classList.add('show')}
+function printWork(){document.querySelectorAll('[data-print]').forEach(e=>e.textContent=state.answers[e.dataset.print]||'');window.print()}
+renderVotes();gotoScreen(state.screen&&order.includes(state.screen)?state.screen:'home');
+</script>
+</body>
+</html>
